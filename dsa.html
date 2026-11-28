@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA | CodePath</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>CodePath</h2>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dsa.html">DSA</a>
+        <a href="system-design.html">System Design</a>
+        <a href="core-concepts.html">Core Concepts</a>
+        <a href="behavioral.html">Behavioral</a>
+    </div>
+</nav>
+
+<header class="page-header">
+    <h1>Data Structures & Algorithms</h1>
+    <p>Learn common coding patterns and improve problem-solving skills.</p>
+</header>
+
+<main class="container">
+
+    <h2>1. Arrays – Two Sum</h2>
+    <p>Find two numbers whose sum is equal to the target value.</p>
+
+    <pre><code>def two_sum(nums, target):
+    seen = {}
+
+    for i, value in enumerate(nums):
+        need = target - value
+
+        if need in seen:
+            return [seen[need], i]
+
+        seen[value] = i
+
+    return []</code></pre>
+
+    <p><b>Time Complexity:</b> O(n)</p>
+    <p><b>Space Complexity:</b> O(n)</p>
+
+    <hr>
+
+    <h2>2. Trees – Inorder Traversal</h2>
+    <p>Visit the left subtree, root node and right subtree.</p>
+
+    <pre><code>def inorder(root):
+    if root is None:
+        return []
+
+    return (inorder(root.left)
+            + [root.val]
+            + inorder(root.right))</code></pre>
+
+    <p><b>Time Complexity:</b> O(n)</p>
+    <p><b>Space Complexity:</b> O(n) including output.</p>
+
+    <hr>
+
+    <h2>3. Dynamic Programming – Climbing Stairs</h2>
+    <p>Find the number of ways to climb n stairs
+       when you can take one or two steps.</p>
+
+    <pre><code>def climb_stairs(n):
+    a, b = 1, 1
+
+    for i in range(n):
+        a, b = b, a + b
+
+    return a</code></pre>
+
+    <p><b>Time Complexity:</b> O(n)</p>
+    <p><b>Space Complexity:</b> O(1)</p>
+
+    <hr>
+
+    <h2>4. Graphs – Breadth First Search</h2>
+    <p>BFS explores graph nodes level by level.</p>
+
+    <pre><code>from collections import deque
+
+def bfs(graph, start):
+    queue = deque([start])
+    visited = {start}
+
+    while queue:
+        node = queue.popleft()
+        print(node)
+
+        for neighbour in graph[node]:
+            if neighbour not in visited:
+                visited.add(neighbour)
+                queue.append(neighbour)</code></pre>
+
+    <p><b>Time Complexity:</b> O(V + E)</p>
+    <p><b>Space Complexity:</b> O(V)</p>
+
+    <section class="info-box">
+        <h3>DSA Preparation Tip</h3>
+        <p>Practise coding questions daily. First understand
+        the logic, then write the code and analyse its complexity.</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CodePath</p>
+</footer>
+
+</body>
+</html>
