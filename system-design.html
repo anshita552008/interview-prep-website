@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design | CodePath</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>CodePath</h2>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dsa.html">DSA</a>
+        <a href="system-design.html">System Design</a>
+        <a href="core-concepts.html">Core Concepts</a>
+        <a href="behavioral.html">Behavioral</a>
+    </div>
+</nav>
+
+<header class="page-header">
+    <h1>System Design</h1>
+    <p>Understand how large-scale applications are designed.</p>
+</header>
+
+<main class="container">
+
+    <h2>1. Load Balancing</h2>
+    <div class="card">
+        <p>Load balancing distributes incoming requests
+        across multiple servers to prevent overloading.</p>
+        <ul>
+            <li>Improves availability.</li>
+            <li>Distributes traffic.</li>
+            <li>Improves performance.</li>
+        </ul>
+    </div>
+
+    <h2>2. Caching</h2>
+    <div class="card">
+        <p>Caching stores frequently accessed data
+        temporarily for faster retrieval.</p>
+        <ul>
+            <li>Reduces database requests.</li>
+            <li>Improves response time.</li>
+            <li>Reduces server workload.</li>
+        </ul>
+    </div>
+
+    <h2>3. Database Sharding</h2>
+    <div class="card">
+        <p>Sharding divides a large database into
+        smaller parts called shards.</p>
+        <ul>
+            <li>Improves database scalability.</li>
+            <li>Distributes stored data.</li>
+            <li>Reduces load on individual database servers.</li>
+        </ul>
+    </div>
+
+    <h2>4. Microservices</h2>
+    <div class="card">
+        <p>Microservices architecture divides an application
+        into small independent services.</p>
+        <ul>
+            <li>Services can be developed independently.</li>
+            <li>Easier maintenance of individual components.</li>
+            <li>Services communicate through APIs or messages.</li>
+        </ul>
+    </div>
+
+    <h2>5. System Design Example: URL Shortener</h2>
+
+    <div class="card">
+        <h3>Architecture Flowchart</h3>
+
+        <div class="flowchart">
+            <div class="flow-box">User</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">Load Balancer</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">API Server</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">Cache / Database</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">Short URL Generated</div>
+        </div>
+
+        <h3>Working</h3>
+        <ol>
+            <li>User enters a long URL.</li>
+            <li>API server generates a unique short code.</li>
+            <li>The mapping is stored in the database.</li>
+            <li>When someone opens the short URL, the server
+                looks up the original URL.</li>
+            <li>The user is redirected to the original website.</li>
+        </ol>
+    </div>
+
+    <section class="info-box">
+        <h3>Interview Tip</h3>
+        <p>Always explain the requirements, architecture,
+        database choices, scalability and possible bottlenecks.</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CodePath</p>
+</footer>
+
+</body>
+</html>
